@@ -4,16 +4,46 @@ document.addEventListener("DOMContentLoaded", () => {
     if (window.lucide) {
       lucide.createIcons();
     }
+
+    const yearElement = document.getElementById("copyright-year");
     if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
+      yearElement.textContent = new Date().getFullYear();
+    }
+
+    // Mobile menu
+    const menuButton = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    function setMenuOpen(open) {
+      navLinks.classList.toggle("open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+
+    menuButton.addEventListener("click", () => {
+      setMenuOpen(!navLinks.classList.contains("open"));
+    });
+
+    navLinks.addEventListener("click", event => {
+      if (event.target.closest("a")) setMenuOpen(false);
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".site-header")) setMenuOpen(false);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        setMenuOpen(false);
+        menuButton.focus();
       }
+    });
   
     const cards = document.querySelectorAll(".explore-card");
     const projects = document.querySelectorAll(".project-card");
     const message = document.getElementById("filter-message");
     const clearButton = document.getElementById("clear-filter");
     const noProjects = document.getElementById("no-projects");
-    const yearElement = document.getElementById("copyright-year");
   
     const labels = {
       "financial-services": "Financial Services",
@@ -35,21 +65,33 @@ document.addEventListener("DOMContentLoaded", () => {
       "consulting"
     ];
   
+    function matchesFilter(project, filter) {
+      const tags = industries.includes(filter)
+        ? project.dataset.industry
+        : project.dataset.capabilities;
+      return tags.split(" ").includes(filter);
+    }
+  
+    // Hide categories with no projects. A card reappears by itself
+    // once a project is tagged with its category.
+    cards.forEach(card => {
+      card.hidden = ![...projects].some(project =>
+        matchesFilter(project, card.dataset.filter));
+    });
+  
+    document.querySelectorAll(".industry-grid, .capability-grid")
+      .forEach(grid => {
+        grid.dataset.count =
+          grid.querySelectorAll(".explore-card:not([hidden])").length;
+      });
+  
     function applyFilter(filter) {
   
       let visibleCount = 0;
   
       projects.forEach(project => {
   
-        const projectIndustries =
-          project.dataset.industry.split(" ");
-  
-        const projectCapabilities =
-          project.dataset.capabilities.split(" ");
-  
-        const matches = industries.includes(filter)
-          ? projectIndustries.includes(filter)
-          : projectCapabilities.includes(filter);
+        const matches = matchesFilter(project, filter);
   
         project.hidden = !matches;
   
@@ -57,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   
       message.textContent =
-        `Showing ${visibleCount} project(s) for ${labels[filter]}.`;
+        `Showing ${visibleCount} ${visibleCount === 1 ? "project" : "projects"} for ${labels[filter]}.`;
   
       noProjects.hidden = visibleCount !== 0;
       clearButton.hidden = false;
