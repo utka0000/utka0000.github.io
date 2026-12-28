@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A framework and interactive tool for deciding which AI ideas to fund, based on impact, strategic goals, feasibility and responsible AI checks.">
+  <title>AI Opportunity Prioritiser | Utkarsh Mehrotra</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+  <main class="container case">
+    <p class="eyebrow">CASE STUDY · CONSULTING</p>
+    <h1>Choosing which AI ideas deserve funding</h1>
+    <p>
+      Organisations collect far more AI ideas than they can fund, and the loudest or newest often wins.
+      I built a framework and a tool that rank ideas on measured impact and strategic goals, and hold
+      back any that fail responsible AI checks.
+    </p>
+    <div class="case-actions">
+      <a class="btn btn-primary" href="https://utka0000.github.io/ai-opportunity-prioritiser/">Try the tool</a>
+      <a class="btn btn-outline" href="https://github.com/utka0000/ai-opportunity-prioritiser">View the code</a>
+    </div>
+
+    <h2>What it shows</h2>
+    <p>
+      I tested the framework on an invented company with 20 AI ideas and 30 person-months to spend.
+      <strong>Ranking on claimed value and ease alone would fund six ideas, and two of them should not
+      be funded yet.</strong> One makes automatic credit decisions with no plan for fairness or
+      explaining the result. The other reads employees' moods in video meetings, which the EU AI Act
+      prohibits outside medical and safety uses.
+    </p>
+    <p>The framework also funds six ideas, and gives a reason for each of the other 14:</p>
+    <div class="bars">
+      <div>
+        <div class="bar-label"><span>Build now</span><strong>6</strong></div>
+        <div class="bar-track"><div class="bar-fill lead" style="width: 30%"></div></div>
+      </div>
+      <div>
+        <div class="bar-label"><span>Ready, but no capacity left</span><strong>7</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width: 35%"></div></div>
+      </div>
+      <div>
+        <div class="bar-label"><span>Held back by responsible AI checks</span><strong>5</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width: 25%"></div></div>
+      </div>
+      <div>
+        <div class="bar-label"><span>Not ready: no starting measure, or too hard to deliver today</span><strong>2</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width: 10%"></div></div>
+      </div>
+    </div>
+    <p class="note">Decisions for 20 ideas. The company, ideas and ratings are all invented.</p>
+    <p>
+      It also shows leadership what the list is missing. Nothing funded directly serves revenue
+      growth, one of the company's two most important goals, so the tool names the best idea ready to
+      fill the gap.
+    </p>
+
+    <h2>The decision it supports</h2>
+    <p>
+      An executive team meets each quarter with a fixed budget and a long list of AI ideas. They need
+      to agree which to fund, and to explain the answer to the people whose ideas were not chosen.
+    </p>
+
+    <h2>How I solved it</h2>
+    <ol class="steps">
+      <li><strong>Capture</strong>Describe the problem, today's measure and the target before naming any technology.</li>
+      <li><strong>Gate</strong>Stop ideas that cross a red line or lack the checks their risk calls for.</li>
+      <li><strong>Score</strong>Rate impact, strategic goals, feasibility and remaining risk.</li>
+      <li><strong>Fund</strong>Work down the ranking until the capacity runs out.</li>
+      <li><strong>Test</strong>Shift the weights 500 times to see which choices hold up.</li>
+    </ol>
+    <p>Three choices mattered most:</p>
+    <ul>
+      <li>
+        <strong>Impact instead of value.</strong> Each idea needs a number to move, and weak proof
+        lowers its score. An idea with no starting measure cannot be funded.
+      </li>
+      <li>
+        <strong>Strategy in the score.</strong> Leadership weights its own goals, and each idea is
+        rated on how directly it serves them.
+      </li>
+      <li>
+        <strong>Checks that a high score can't override.</strong> Responsible AI is a gate first and a
+        score second.
+      </li>
+    </ul>
+
+    <h2>Responsible AI</h2>
+    <p>
+      Risk is rated on the three dimensions in the
+      <a href="https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/bd/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions/guidelines-on-artificial-intelligence-risk-management.pdf">Monetary
+      Authority of Singapore's 2026 guidelines</a>: harm if the AI fails, complexity, and reliance on it.
+      The seven checks follow the
+      <a href="https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/">characteristics of
+      trustworthy AI</a> set out by NIST, the US standards institute. The higher the risk, the more
+      checks need a plan and an owner before any money is spent.
+    </p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>The example shows how the method behaves. It is not a result from a real organisation.</li>
+      <li>Ratings are judgements. Two people should rate each idea separately and discuss the gaps.</li>
+      <li>The weights and thresholds are my own starting point. An organisation should set its own.</li>
+      <li>Red lines are declared by the person entering the idea. The tool does not detect them, and it is not legal advice.</li>
+    </ul>
+
+    <h2>Tools</h2>
+    <p>JavaScript, HTML and CSS, with automated tests for the scoring rules.</p>
+    <div class="case-actions">
+      <a class="btn btn-outline" href="../index.html#projects">← Back to Projects</a>
+    </div>
+  </main>
+</body>
+</html>

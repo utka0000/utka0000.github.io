@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "consulting": "Consulting",
       "analytics": "Analytics",
       "ai-ml": "AI & Machine Learning",
-      "genai": "GenAI",
+      "genai": "GenAI & Agentic AI",
       "geospatial": "Geospatial",
       "data-engineering": "Data Engineering",
       "governance": "Data Governance"
