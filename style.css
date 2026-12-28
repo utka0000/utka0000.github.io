@@ -551,19 +551,6 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   
-  /* Keep rows even when some categories are hidden */
-  .industry-grid[data-count="1"] {
-    grid-template-columns: 1fr;
-  }
-  
-  .capability-grid[data-count="4"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  
-  .explore-card[hidden] {
-    display: none;
-  }
-  
   /* Interactive cards */
   
   .explore-card {
@@ -600,7 +587,7 @@
     stroke-width: 1.7;
   }
   
-  .explore-card > span:not(.card-arrow) {
+  .explore-card > span:not(.card-arrow, .coming-soon) {
     font-size: 13px;
     font-weight: 600;
     line-height: 1.4;
@@ -616,6 +603,19 @@
     opacity: 0.7;
   }
   
+  .coming-soon {
+    padding: 2px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .is-coming-soon svg {
+    color: var(--muted);
+  }
+
   .explore-card:hover {
     transform: translateY(-5px);
     border-color: var(--cyan);
