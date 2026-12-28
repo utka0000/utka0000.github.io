@@ -72,18 +72,29 @@ document.addEventListener("DOMContentLoaded", () => {
       return tags.split(" ").includes(filter);
     }
   
-    // Hide categories with no projects. A card reappears by itself
-    // once a project is tagged with its category.
+    // Mark categories with no projects as "Coming soon". The label
+    // goes away once a project is tagged with that category.
     cards.forEach(card => {
-      card.hidden = ![...projects].some(project =>
+      const hasProjects = [...projects].some(project =>
         matchesFilter(project, card.dataset.filter));
+
+      if (!hasProjects) {
+        const badge = document.createElement("span");
+        badge.className = "coming-soon";
+        badge.textContent = "Coming soon";
+        card.querySelector(".card-arrow").replaceWith(badge);
+        card.classList.add("is-coming-soon");
+      }
     });
-  
-    document.querySelectorAll(".industry-grid, .capability-grid")
-      .forEach(grid => {
-        grid.dataset.count =
-          grid.querySelectorAll(".explore-card:not([hidden])").length;
-      });
+
+    // Show every industry a project is tagged with on its card.
+    projects.forEach(project => {
+      project.querySelector(".project-industry").textContent =
+        project.dataset.industry
+          .split(" ")
+          .map(industry => labels[industry].toUpperCase())
+          .join(" · ");
+    });
   
     function applyFilter(filter) {
   
@@ -98,8 +109,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (matches) visibleCount++;
       });
   
-      message.textContent =
-        `Showing ${visibleCount} ${visibleCount === 1 ? "project" : "projects"} for ${labels[filter]}.`;
+      message.textContent = visibleCount === 0
+        ? `${labels[filter]} use cases are coming soon.`
+        : `Showing ${visibleCount} ${visibleCount === 1 ? "project" : "projects"} for ${labels[filter]}.`;
   
       noProjects.hidden = visibleCount !== 0;
       clearButton.hidden = false;
